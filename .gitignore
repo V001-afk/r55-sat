@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+*.cnf
+.venv/
+# DRAT proofs are a few MB; regenerate with:
+#   python r55_sat.py --n 42 43 44 45 --proof proofs
+proofs/
