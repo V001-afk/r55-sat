@@ -145,6 +145,30 @@ the picture looks the same after any rotation.
 
 ## Run it
 
+### The visual app (no Python needed)
+
+[app/](app/) is an installable web app (a PWA) with the same method,
+rewritten in JavaScript: run the search and watch the results fill in,
+see each party drawn on a circle, and build your own party to check. A
+failing group is drawn in red. It has its own small DPLL SAT solver, so it
+runs fully offline, and `node app/test_ramsey.js` checks that it gives the
+same answers as the Python version (same rule counts, same results, same
+749,398 groups).
+
+To open it locally, serve the folder and visit the address it prints:
+
+```bash
+python -m http.server 8770 --directory app     # then open http://localhost:8770
+```
+
+To **install it as an app**, open it in Chrome or Edge and click
+**Install app** on the page (or the install icon in the address bar). It
+then gets its own window and Start-menu entry, and works offline. If the
+repo is published with GitHub Pages (Settings → Pages → branch `main`,
+folder `/`), the app is at `https://<user>.github.io/r55-sat/app/`.
+
+### The Python program
+
 Requires Python 3.9+.
 
 ```bash
@@ -171,7 +195,7 @@ for `--full` (default 60).
 Files: [r55_sat.py](r55_sat.py) (the program),
 [drat_check.py](drat_check.py) (proof checker),
 [benchmark.py](benchmark.py), [draw_party.py](draw_party.py),
-[tests/](tests/).
+[tests/](tests/), and the web app in [app/](app/).
 
 ## What I learned
 

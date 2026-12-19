@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R(5,5) Party Explorer</title>
+  <meta name="description" content="A SAT solver in your browser that reproduces known lower bounds for the Ramsey number R(5,5).">
+  <meta name="theme-color" content="#10151f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>R(5,5) Party Explorer</h1>
+        <p class="sub">A SAT solver in your browser, working on an unsolved problem in maths</p>
+      </div>
+    </div>
+    <button id="install" class="ghost" hidden>Install app</button>
+  </header>
+
+  <main>
+    <section class="card intro">
+      <h2>The question</h2>
+      <p>At a party, every two guests either <b class="f">know each other</b> or are
+        <b class="s">strangers</b>. How many guests do you need before there are
+        <i>always</i> 5 who all know each other, or 5 who are all strangers?
+        That number is called <b>R(5,5)</b>. Nobody knows it: it is somewhere from
+        <b>43 to 46</b>.</p>
+      <p class="muted">This app looks for <b>symmetric parties</b>: guests sit in a circle,
+        and two people are friends only depending on how many seats apart they are.
+        That turns the search into a small puzzle a SAT solver can settle in a
+        fraction of a second.</p>
+    </section>
+
+    <div class="grid">
+     <div class="col">
+      <section class="card">
+        <div class="row-head">
+          <h2>1. Search</h2>
+          <div class="controls">
+            <label>Group size
+              <select id="k">
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5" selected>5</option>
+              </select>
+            </label>
+            <label>Party sizes
+              <input id="sizes" value="41 42 43 44 45" spellcheck="false">
+            </label>
+            <button id="run" class="primary">Run search</button>
+          </div>
+        </div>
+
+        <table class="results">
+          <thead>
+            <tr><th>Guests</th><th>Unknowns</th><th>Rules</th><th>Result</th>
+                <th>Solver</th><th>Brute-force check</th></tr>
+          </thead>
+          <tbody id="rows">
+            <tr class="empty"><td colspan="6">Press <b>Run search</b> to start.</td></tr>
+          </tbody>
+        </table>
+        <div id="conclusion" class="conclusion" hidden></div>
+        <p class="muted small">Click a <span class="badge found">found</span> row to see that party.
+          Every party the solver finds is re-checked by brute force, without the solver.</p>
+      </section>
+
+      <section class="card about">
+        <h2>What this does, honestly</h2>
+        <ul>
+          <li><b>Finds a 41-guest party</b> with no 5 mutual friends or strangers, so
+            R(5,5) &ge; 42, and checks it across all 749,398 groups of 5.</li>
+          <li><b>Proves no symmetric party of 42&ndash;45 works</b>, so the record
+            bound R(5,5) &ge; 43 (Exoo, 1989) needs a party with no symmetry.</li>
+          <li>Both facts are <b>already known</b>. This doesn't solve R(5,5). It shows
+            SAT encoding, symmetry, and independent checking.</li>
+          <li>Upper bound: R(5,5) &le; 46, Angeltveit and McKay (2024),
+            <a href="https://arxiv.org/abs/2409.15709" target="_blank" rel="noopener">arXiv:2409.15709</a>.</li>
+        </ul>
+        <p class="muted small">The app uses its own small DPLL solver written in JavaScript, so it
+          runs offline. The Python version of the project uses CaDiCaL and also writes
+          checkable DRAT proofs. Built by Emmanuel Adu, BSc Computer Science, University
+          of Roehampton.</p>
+      </section>
+     </div>
+     <div class="col">
+      <section class="card viz">
+        <div class="row-head">
+          <h2>2. The party</h2>
+          <label class="toggle"><input type="checkbox" id="showStrangers"> show strangers</label>
+        </div>
+        <canvas id="circle" width="560" height="560" aria-label="Party drawn as a circle"></canvas>
+        <div class="legend">
+          <span><i class="line f"></i>friends</span>
+          <span><i class="line s"></i>strangers</span>
+          <span><i class="line bad"></i>a bad group</span>
+        </div>
+        <p id="vizCaption" class="caption">Run a search, or build your own party below the picture.</p>
+      </section>
+      <section class="card">
+        <div class="row-head">
+          <h2>3. Build your own party</h2>
+          <div class="controls">
+            <label>Guests <input id="ownN" type="number" min="5" max="60" value="41"></label>
+            <label>Group size
+              <select id="ownK"><option>3</option><option>4</option><option selected>5</option></select>
+            </label>
+            <button id="check" class="primary">Check it</button>
+          </div>
+        </div>
+        <p class="muted">Pick which seat distances count as friends. Then check every possible
+          group by brute force. If any group is all friends or all strangers, it is shown in red.</p>
+        <div id="distances" class="chips"></div>
+        <p id="checkResult" class="check-result"></p>
+      </section>
+     </div>
+    </div>
+
+
+  </main>
+
+  <script src="ramsey.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
